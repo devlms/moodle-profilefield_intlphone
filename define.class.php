@@ -17,7 +17,7 @@
 /**
  * Settings for a phone number profile field.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -25,16 +25,16 @@
 /**
  * Admin form part: the default country calling code (param1).
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class profile_define_phone extends profile_define_base {
+class profile_define_intlphone extends profile_define_base {
     #[\Override]
     public function define_form_specific($form) {
-        $form->addElement('text', 'param1', get_string('defaultcountry', 'profilefield_phone'), ['size' => 5]);
+        $form->addElement('text', 'param1', get_string('defaultcountry', 'profilefield_intlphone'), ['size' => 5]);
         $form->setType('param1', PARAM_TEXT);
-        $form->addHelpButton('param1', 'defaultcountry', 'profilefield_phone');
+        $form->addHelpButton('param1', 'defaultcountry', 'profilefield_intlphone');
     }
 
     #[\Override]
@@ -42,7 +42,7 @@ class profile_define_phone extends profile_define_base {
         $errors = [];
         $code = ltrim(trim((string)($data->param1 ?? '')), '+');
         if ($code !== '' && !preg_match('/^[1-9][0-9]{0,2}$/', $code)) {
-            $errors['param1'] = get_string('error_countrycode', 'profilefield_phone');
+            $errors['param1'] = get_string('error_countrycode', 'profilefield_intlphone');
         }
         return $errors;
     }

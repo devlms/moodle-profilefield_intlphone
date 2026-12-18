@@ -17,12 +17,12 @@
 /**
  * Privacy class for requesting user data.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2018 Mihail Geshoski <mihail@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-namespace profilefield_phone\privacy;
+namespace profilefield_intlphone\privacy;
 
 use core_privacy\local\metadata\collection;
 use core_privacy\local\request\contextlist;
@@ -48,11 +48,11 @@ class provider implements
      */
     public static function get_metadata(collection $collection): collection {
         return $collection->add_database_table('user_info_data', [
-            'userid' => 'privacy:metadata:profilefield_phone:userid',
-            'fieldid' => 'privacy:metadata:profilefield_phone:fieldid',
-            'data' => 'privacy:metadata:profilefield_phone:data',
-            'dataformat' => 'privacy:metadata:profilefield_phone:dataformat',
-        ], 'privacy:metadata:profilefield_phone:tableexplanation');
+            'userid' => 'privacy:metadata:profilefield_intlphone:userid',
+            'fieldid' => 'privacy:metadata:profilefield_intlphone:fieldid',
+            'data' => 'privacy:metadata:profilefield_intlphone:data',
+            'dataformat' => 'privacy:metadata:profilefield_intlphone:dataformat',
+        ], 'privacy:metadata:profilefield_intlphone:tableexplanation');
     }
 
     /**
@@ -72,7 +72,7 @@ class provider implements
         $params = [
             'userid' => $userid,
             'contextlevel' => CONTEXT_USER,
-            'datatype' => 'phone',
+            'datatype' => 'intlphone',
         ];
         $contextlist = new contextlist();
         $contextlist->add_from_sql($sql, $params);
@@ -101,7 +101,7 @@ class provider implements
 
         $params = [
             'userid' => $context->instanceid,
-            'datatype' => 'phone',
+            'datatype' => 'intlphone',
         ];
 
         $userlist->add_from_sql('userid', $sql, $params);
@@ -125,7 +125,7 @@ class provider implements
                         'data' => $result->data,
                     ];
                     \core_privacy\local\request\writer::with_context($context)->export_data([
-                        get_string('pluginname', 'profilefield_phone')], $data);
+                        get_string('pluginname', 'profilefield_intlphone')], $data);
                 }
             }
         }
@@ -181,7 +181,7 @@ class provider implements
 
         $params = [
             'userid' => $userid,
-            'datatype' => 'phone',
+            'datatype' => 'intlphone',
         ];
 
         $DB->delete_records_select('user_info_data', "fieldid IN (
@@ -205,7 +205,7 @@ class provider implements
                        AND uif.datatype = :datatype";
         $params = [
             'userid' => $userid,
-            'datatype' => 'phone',
+            'datatype' => 'intlphone',
         ];
 
         return $DB->get_records_sql($sql, $params);

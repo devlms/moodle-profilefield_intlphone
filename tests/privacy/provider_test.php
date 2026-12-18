@@ -15,24 +15,26 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Base class for unit tests for profilefield_phone.
+ * Base class for unit tests for profilefield_intlphone.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2018 Mihail Geshoski <mihail@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-namespace profilefield_phone\privacy;
+
+namespace profilefield_intlphone\privacy;
 
 use core_privacy\tests\provider_testcase;
-use profilefield_phone\privacy\provider;
+use profilefield_intlphone\privacy\provider;
 use core_privacy\local\request\approved_userlist;
 
+#[\PHPUnit\Framework\Attributes\CoversClass(\profilefield_intlphone\privacy\provider::class)]
 /**
  * Unit tests for user\profile\field\text\classes\privacy\provider.php
  *
  * @copyright  2018 Mihail Geshoski <mihail@moodle.com>
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
- * @covers     \profilefield_phone\privacy\provider
+ * @covers     \profilefield_intlphone\privacy\provider
  */
 final class provider_test extends provider_testcase {
     /**
@@ -51,7 +53,7 @@ final class provider_test extends provider_testcase {
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create profile field.
-        $profilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $profilefieldid = $this->add_profile_field($categoryid, 'intlphone');
         // Create a user.
         $user = $this->getDataGenerator()->create_user();
         $this->add_user_info_data($user->id, $profilefieldid, 'test data');
@@ -71,7 +73,7 @@ final class provider_test extends provider_testcase {
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create text profile field.
-        $textprofilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $textprofilefieldid = $this->add_profile_field($categoryid, 'intlphone');
         // Create checkbox profile field.
         $checkboxprofilefieldid = $this->add_profile_field($categoryid, 'checkbox');
         // Create a user.
@@ -83,8 +85,8 @@ final class provider_test extends provider_testcase {
         $this->add_user_info_data($user->id, $checkboxprofilefieldid, 'test data');
         $writer = \core_privacy\local\request\writer::with_context($context);
         $this->assertFalse($writer->has_any_data());
-        $this->export_context_data_for_user($user->id, $context, 'profilefield_phone');
-        $data = $writer->get_data([get_string('pluginname', 'profilefield_phone')]);
+        $this->export_context_data_for_user($user->id, $context, 'profilefield_intlphone');
+        $data = $writer->get_data([get_string('pluginname', 'profilefield_intlphone')]);
         $this->assertCount(3, (array) $data);
         $this->assertEquals('Test field', $data->name);
         $this->assertEquals('This is a test.', $data->description);
@@ -99,7 +101,7 @@ final class provider_test extends provider_testcase {
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create text profile field.
-        $textprofilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $textprofilefieldid = $this->add_profile_field($categoryid, 'intlphone');
         // Create checkbox profile field.
         $checkboxprofilefieldid = $this->add_profile_field($categoryid, 'checkbox');
         // Create a user.
@@ -127,7 +129,7 @@ final class provider_test extends provider_testcase {
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create text profile field.
-        $textprofilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $textprofilefieldid = $this->add_profile_field($categoryid, 'intlphone');
         // Create checkbox profile field.
         $checkboxprofilefieldid = $this->add_profile_field($categoryid, 'checkbox');
         // Create a user.
@@ -142,7 +144,7 @@ final class provider_test extends provider_testcase {
         $this->assertCount(2, $userinfodata);
         $approvedlist = new \core_privacy\local\request\approved_contextlist(
             $user,
-            'profilefield_phone',
+            'profilefield_intlphone',
             [$context->id]
         );
         provider::delete_data_for_user($approvedlist);
@@ -158,11 +160,11 @@ final class provider_test extends provider_testcase {
     public function test_get_users_in_context(): void {
         $this->resetAfterTest();
 
-        $component = 'profilefield_phone';
+        $component = 'profilefield_intlphone';
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create text profile field.
-        $profilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $profilefieldid = $this->add_profile_field($categoryid, 'intlphone');
 
         // Create a user.
         $user = $this->getDataGenerator()->create_user();
@@ -194,11 +196,11 @@ final class provider_test extends provider_testcase {
     public function test_delete_data_for_users(): void {
         $this->resetAfterTest();
 
-        $component = 'profilefield_phone';
+        $component = 'profilefield_intlphone';
         // Create profile category.
         $categoryid = $this->add_profile_category();
         // Create text profile field.
-        $profilefieldid = $this->add_profile_field($categoryid, 'phone');
+        $profilefieldid = $this->add_profile_field($categoryid, 'intlphone');
 
         // Create user1.
         $user1 = $this->getDataGenerator()->create_user();

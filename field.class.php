@@ -17,7 +17,7 @@
 /**
  * Phone number profile field.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -27,13 +27,13 @@
  *
  * param1 holds the default country calling code used for numbers typed without + or 00.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
-class profile_field_phone extends profile_field_base {
+class profile_field_intlphone extends profile_field_base {
     /** @var string[] Country codes whose national numbers keep their leading 0 in international form. */
-    const KEEP_ZERO = ['39', '378', '379'];
+    public const KEEP_ZERO = ['39', '378', '379'];
 
     /**
      * Clean a typed number to E.164.
@@ -89,8 +89,8 @@ class profile_field_phone extends profile_field_base {
         if (self::normalise($typed, (string)$this->field->param1) === null) {
             $country = ltrim((string)$this->field->param1, '+');
             $errors[$this->inputname] = $country === ''
-                ? get_string('invalid', 'profilefield_phone')
-                : get_string('invalid_national', 'profilefield_phone', s($country));
+                ? get_string('invalid', 'profilefield_intlphone')
+                : get_string('invalid_national', 'profilefield_intlphone', s($country));
         }
         return $errors;
     }

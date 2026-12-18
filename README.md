@@ -1,4 +1,4 @@
-# Phone number profile field (profilefield_phone)
+# Phone number profile field (profilefield_intlphone)
 
 A user profile field for phone numbers that accepts what people actually type and saves one clean international format (E.164).
 

@@ -17,7 +17,7 @@
 /**
  * Language strings.
  *
- * @package    profilefield_phone
+ * @package    profilefield_intlphone
  * @copyright  2026 DevLMS
  * @license    https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
@@ -30,8 +30,8 @@ $string['error_countrycode'] = 'Enter 1 to 3 digits, or leave empty.';
 $string['invalid'] = 'Enter a phone number with its country code, for example +213 555 12 34 56.';
 $string['invalid_national'] = 'Enter a phone number, for example 0555 12 34 56 or +{$a} 555 12 34 56.';
 $string['pluginname'] = 'Phone number';
-$string['privacy:metadata:profilefield_phone:data'] = 'Phone number profile field user data';
-$string['privacy:metadata:profilefield_phone:dataformat'] = 'The format of the phone number profile field user data';
-$string['privacy:metadata:profilefield_phone:fieldid'] = 'The ID of the profile field';
-$string['privacy:metadata:profilefield_phone:tableexplanation'] = 'Additional profile data';
-$string['privacy:metadata:profilefield_phone:userid'] = 'The ID of the user whose data is stored by the phone number profile field';
+$string['privacy:metadata:profilefield_intlphone:data'] = 'Phone number profile field user data';
+$string['privacy:metadata:profilefield_intlphone:dataformat'] = 'The format of the phone number profile field user data';
+$string['privacy:metadata:profilefield_intlphone:fieldid'] = 'The ID of the profile field';
+$string['privacy:metadata:profilefield_intlphone:tableexplanation'] = 'Additional profile data';
+$string['privacy:metadata:profilefield_intlphone:userid'] = 'The ID of the user whose data is stored by the phone number profile field';
