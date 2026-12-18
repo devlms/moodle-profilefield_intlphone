@@ -6,8 +6,8 @@ Feature: Phone number profile field
 
   Background:
     Given the following "custom profile fields" exist:
-      | datatype | shortname | name            | param1 |
-      | phone    | whatsapp  | WhatsApp number | 213    |
+      | datatype  | shortname | name            | param1 |
+      | intlphone | whatsapp  | WhatsApp number | 213    |
     And the following "users" exist:
       | username |
       | student1 |
